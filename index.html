@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper">
+
+    <div class="card">
+
+        <h1>🧠 Fake News Detection System</h1>
+
+        <p class="subtitle">
+            Hybrid AI-Based Fake News Detection using
+            BERT, OCR, Image Analysis and Online Verification
+        </p>
+
+        <!-- ===================== -->
+        <!-- TEXT ANALYSIS -->
+        <!-- ===================== -->
+
+        <h3>📰 Analyze News Text</h3>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="news"
+                rows="8"
+                placeholder="Paste news article or claim here..."
+                required></textarea>
+
+            <button type="submit"
+                    class="btn primary">
+
+                Analyze News
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- IMAGE ANALYSIS -->
+        <!-- ===================== -->
+
+        <h3>🖼️ Analyze News Image</h3>
+
+        <form action="/predict_image"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="image"
+                   required
+                   class="file-input">
+
+            <button type="submit"
+                    class="btn primary">
+
+                Analyze Image
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/history">
+
+            <button type="button"
+                    class="btn secondary">
+
+                📜 View Recent Searches
+
+            </button>
+
+        </a>
+
+        <hr>
+
+        <!-- ===================== -->
+        <!-- PROJECT FEATURES -->
+        <!-- ===================== -->
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+/* =========================
+   BASE
+========================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #3a2f6b);
+    color: white;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.main-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* =========================
+   CARD (GLASS EFFECT)
+========================= */
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    padding: 35px;
+    border-radius: 22px;
+    width: 520px;
+    box-shadow: 0 12px 45px rgba(0,0,0,0.55);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   TEXT
+========================= */
+h1 {
+    margin-bottom: 6px;
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #bbb;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* =========================
+   INPUT
+========================= */
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    resize: none;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+textarea::placeholder {
+    color: #aaa;
+}
+
+/* =========================
+   FILE INPUT (NEW)
+========================= */
+.file-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    color: #ccc;
+    margin-bottom: 12px;
+    border: none;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 25px 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 12px;
+    font-weight: bold;
+    transition: all 0.25s ease;
+}
+
+/* Primary */
+.primary {
+    background: linear-gradient(90deg, #6a5cff, #9b59ff);
+    color: white;
+    box-shadow: 0 4px 18px rgba(106, 92, 255, 0.5);
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(106, 92, 255, 0.7);
+}
+
+/* Secondary */
+.secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #ddd;
+}
+
+.secondary:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+/* =========================
+   RESULT CARD
+========================= */
+.result-card {
+    margin-top: 30px;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* =========================
+   BADGE
+========================= */
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.real {
+    background: #27ae60;
+}
+
+.fake {
+    background: #e74c3c;
+}
+
+/* =========================
+   TEXT DETAILS
+========================= */
+.confidence {
+    font-size: 14px;
+    color: #ddd;
+}
+
+.reason {
+    font-size: 14px;
+    margin: 12px 0;
+    color: #ccc;
+}
+
+/* =========================
+   KEYWORDS
+========================= */
+.keywords {
+    margin-top: 12px;
+}
+
+.keywords span {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.keywords span:hover {
+    background: rgba(255,255,255,0.28);
+}
+
+/* =========================
+   ARTICLES
+========================= */
+.articles {
+    margin-top: 20px;
+}
+
+.article-card {
+    background: rgba(255,255,255,0.07);
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    transition: 0.25s;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.article-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+}
+
+.article-card a {
+    color: #6dd5ff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.article-card a:hover {
+    text-decoration: underline;
+}
+
+.article-card small {
+    display: block;
+    margin-top: 6px;
+    color: #aaa;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.no-articles {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    .card {
+        width: 100%;
+        padding: 25px;
+    }
+}
+/* =========================
+   CONFIDENCE BAR
+========================= */
+.confidence-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin: 10px 0 15px 0;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* Colors */
+.confidence-fill.real {
+    background: #27ae60;
+}
+
+.confidence-fill.fake {
+    background: #e74c3c;
+}
+
+.confidence-fill.suspicious {
+    background: #f39c12;
+}
+/* =========================
+   KEYWORD CHIPS UPGRADE
+========================= */
+.keywords span {
+    display: inline-block;
+    background: rgba(106, 92, 255, 0.3);
+    padding: 6px 14px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #e0dcff;
+    transition: all 0.2s ease;
+}
+
+.keywords span:hover {
+    background: rgba(106, 92, 255, 0.6);
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   ARTICLE CARD UPGRADE
+========================= */
+.article-card {
+    background: rgba(255,255,255,0.06);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    transition: all 0.25s ease;
+    border-left: 4px solid #6a5cff;
+}
+
+.article-card:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+}
+
+.article-card a {
+    color: #8fd3ff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.article-card small {
+    margin-top: 8px;
+    display: block;
+    color: #bbb;
+}

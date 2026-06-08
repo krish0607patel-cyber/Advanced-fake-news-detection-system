@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recent Searches</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper">
+
+    <div class="card">
+
+        <h1>📜 Recent Searches</h1>
+
+        <p class="subtitle">
+            Previously analyzed news articles
+        </p>
+
+        <a href="/">
+            <button class="btn secondary">
+                ⬅ Back to Home
+            </button>
+        </a>
+
+        <br><br>
+
+        {% if history %}
+
+            {% for item in history %}
+
+            <div class="result-card">
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-bottom:10px;
+                ">
+
+                    <span class="badge
+                        {% if item[1] == 'REAL' %}
+                            real
+                        {% elif item[1] == 'FAKE' %}
+                            fake
+                        {% else %}
+                            suspicious
+                        {% endif %}
+                    ">
+                        {{ item[1] }}
+                    </span>
+
+                    <span style="
+                        font-weight:bold;
+                        font-size:18px;
+                    ">
+                        {{ item[2] }}%
+                    </span>
+
+                </div>
+
+                <p style="
+                    margin-top:10px;
+                    line-height:1.6;
+                ">
+                    {{ item[0][:180] }}...
+                </p>
+
+                <small style="
+                    color:#888;
+                ">
+                    {{ item[3] }}
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="result-card">
+
+                <p>
+                    No search history available.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

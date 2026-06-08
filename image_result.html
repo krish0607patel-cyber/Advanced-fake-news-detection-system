@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-wrapper">
+
+<div class="card">
+
+    <h2>🖼️ Image Analysis Result</h2>
+
+    <img src="/{{ image_path }}"
+         style="width:100%;
+                border-radius:12px;
+                margin-bottom:15px;">
+
+    <!-- ===================== -->
+    <!-- IMAGE AUTHENTICITY -->
+    <!-- ===================== -->
+
+    <div class="result-card">
+
+        <h3>🔍 Image Authenticity Analysis</h3>
+
+        <div style="display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-bottom:10px;">
+
+            <span class="badge
+                {% if img_label == 'REAL' %}
+                    real
+                {% elif img_label == 'FAKE' %}
+                    fake
+                {% else %}
+                    suspicious
+                {% endif %}
+            ">
+                {{ img_label }}
+            </span>
+
+            <span style="font-weight:bold;
+                         font-size:18px;">
+                {{ img_conf }}%
+            </span>
+
+        </div>
+
+        <div class="confidence-bar">
+
+            <div class="confidence-fill
+                {% if img_label == 'REAL' %}
+                    real
+                {% elif img_label == 'FAKE' %}
+                    fake
+                {% else %}
+                    suspicious
+                {% endif %}
+            "
+            style="width: {{ img_conf }}%;">
+            </div>
+
+        </div>
+
+        <br>
+
+        {% if img_label == "REAL" %}
+
+            <p class="reason">
+                The image appears visually consistent and
+                does not show strong indicators of manipulation.
+            </p>
+
+        {% elif img_label == "FAKE" %}
+
+            <p class="reason">
+                The image contains unusual visual patterns,
+                inconsistencies or artifacts that may indicate
+                manipulation.
+            </p>
+
+        {% else %}
+
+            <p class="reason">
+                The image contains mixed authenticity signals
+                and should be manually verified.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- OCR -->
+    <!-- ===================== -->
+
+    <div class="result-card">
+
+        <h3>📄 Extracted Text</h3>
+
+        {% if extracted_text %}
+
+            <p>{{ extracted_text }}</p>
+
+        {% else %}
+
+            <p>No readable text found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- NEWS ANALYSIS -->
+    <!-- ===================== -->
+
+    {% if prediction %}
+
+    <div class="result-card">
+
+        <h3>📰 News Verification</h3>
+
+        <div style="display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-bottom:10px;">
+
+            <span class="badge
+                {% if prediction == 'REAL' %}
+                    real
+                {% elif prediction == 'FAKE' %}
+                    fake
+                {% else %}
+                    suspicious
+                {% endif %}
+            ">
+                {{ prediction }}
+            </span>
+
+            <span style="font-weight:bold;
+                         font-size:18px;">
+                {{ confidence }}%
+            </span>
+
+        </div>
+
+        <div class="confidence-bar">
+
+            <div class="confidence-fill
+                {% if prediction == 'REAL' %}
+                    real
+                {% elif prediction == 'FAKE' %}
+                    fake
+                {% else %}
+                    suspicious
+                {% endif %}
+            "
+            style="width: {{ confidence }}%;">
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- TRUST SCORE -->
+        <p>
+            <strong>
+                Trust Score:
+            </strong>
+
+            {{ trust_level }}
+            ({{ trust_score }}/100)
+        </p>
+
+        <!-- VERIFICATION STRENGTH -->
+        <p>
+            <strong>
+                Verification Strength:
+            </strong>
+
+            {{ verification_score }}/100
+        </p>
+
+        <p class="reason">
+            {{ reason }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- ===================== -->
+    <!-- SOURCE LIST -->
+    <!-- ===================== -->
+
+    {% if sources %}
+
+    <div class="articles">
+
+        <h3>
+            🌐 Verification Sources Used
+        </h3>
+
+        {% for source in sources %}
+
+        <div class="article-card">
+
+            ✓ {{ source }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <!-- ===================== -->
+    <!-- RELATED ARTICLES -->
+    <!-- ===================== -->
+
+    {% if articles %}
+
+    <div class="articles">
+
+        <h3>
+            📰 Related Articles
+        </h3>
+
+        {% for article in articles %}
+
+        <div class="article-card">
+
+            <a href="{{ article['url'] }}"
+               target="_blank">
+
+                {{ article['title'] }}
+
+            </a>
+
+            <br>
+
+            <small>
+                Source:
+                {{ article['source'] }}
+            </small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">
+
+        <button class="btn secondary">
+
+            ← Back to Home
+
+        </button>
+
+    </a>
+
+</div>
+
+</div>
+
+</body>
+</html>
